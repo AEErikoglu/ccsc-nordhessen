@@ -1,0 +1,60 @@
+{
+  "name": "NewsPost",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Titel des Beitrags"
+    },
+    "content": {
+      "type": "string",
+      "description": "Inhalt des Beitrags"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Allgemein",
+        "Lizenz",
+        "Veranstaltung",
+        "Anbau",
+        "Mitglieder"
+      ],
+      "default": "Allgemein",
+      "description": "Kategorie des Beitrags"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Ver\u00f6ffentlichungsdatum"
+    },
+    "view_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Anzahl der Aufrufe"
+    },
+    "is_pinned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Oben angeheftet"
+    }
+  },
+  "required": [
+    "title",
+    "content",
+    "published_date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": null,
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "MembershipRequest",
+  "type": "object",
+  "properties": {
+    "first_name": {
+      "type": "string",
+      "description": "Vorname des Antragstellers"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Nachname des Antragstellers"
+    },
+    "email": {
+      "type": "string",
+      "description": "E-Mail-Adresse"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Telefonnummer"
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date",
+      "description": "Geburtsdatum"
+    },
+    "city": {
+      "type": "string",
+      "description": "Wohnort / Stadt"
+    },
+    "monthly_demand_grams": {
+      "type": "number",
+      "description": "Voraussichtlicher Bedarf in Gramm pro Monat"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optionale Nachricht"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Status der Anfrage"
+    }
+  },
+  "required": [
+    "first_name",
+    "last_name",
+    "email",
+    "date_of_birth"
+  ],
+  "rls": {
+    "create": null,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
